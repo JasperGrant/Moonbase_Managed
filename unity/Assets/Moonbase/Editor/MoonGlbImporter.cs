@@ -26,7 +26,6 @@ namespace Moonbase.EditorTools
             ctx = context; bin = File.ReadAllBytes(ctx.assetPath);
             if (BitConverter.ToUInt32(bin, 0) != 0x46546C67) throw new InvalidDataException(ctx.assetPath + " is not a GLB file. If it is a few lines of text, Git LFS has not fetched it.");
             int json = BitConverter.ToInt32(bin, 12); j = J.Parse(Encoding.UTF8.GetString(bin, 20, json)); binAt = 28 + json;
-            ctx.DependsOnBuildTarget();
             Surfaces();
             var root = Node(j["scenes"][0]["nodes"][0].Int, null);
             var model = root.AddComponent<MoonModel>(); model.surfaces = surfaces; model.uses = uses.ToArray();
