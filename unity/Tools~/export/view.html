@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Moonbase: what was exported</title>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<style>body{margin:0;background:#444}</style>
+<script type="module">
+// /__view?m=World&eye=0,2,9&at=0,2,0   Loads an exported model back with three.js, to look at it.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), vec = (k, d) => new THREE.Vector3(...(q.get(k) || d).split(',').map(Number));
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(q.get('bg') || '#000');
+const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 65), innerWidth / innerHeight, 0.01, 4000); cam.position.copy(vec('eye', '0,2,9')); cam.lookAt(vec('at', '0,2,0'));
+const sun = new THREE.DirectionalLight(0xfff0d8, 3); sun.position.copy(vec('sun', '1,0.6,1')); scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x888888, 1.2));
+for (const m of (q.get('m') || 'World').split(',')) {
+  const g = (await new GLTFLoader().loadAsync('/__out/Models/' + m + '.moonglb')).scene;
+  if (q.get('spread')) g.children[0].children.forEach((o, i) => o.position.set((i % 5) * +q.get('spread'), -Math.floor(i / 5) * +q.get('spread'), 0));
+  g.traverse(o => { if (o.material?.name.includes('Add|')) { o.material.blending = THREE.AdditiveBlending; o.material.depthWrite = false; } });
+  scene.add(g);
+}
+r.render(scene, cam); document.title = 'drawn ' + r.info.render.calls;
+</script>

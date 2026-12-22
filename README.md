@@ -11,6 +11,9 @@ A co-op fix-it game. One astronaut is on the Moon in VR. Mission control is on l
 
 Mission control reads pictures, not paragraphs: gauges, a map, a camera, lamps. Nobody is told in words what broke. The design is in [docs/SPEC-v2.md](docs/SPEC-v2.md).
 
+
+**PICO:** the astronaut's side is also being ported to a native Unity app for PICO OS 6, on the same server. See [unity/README.md](unity/README.md).
+
 ## Screenshots
 
 ![The base at the lunar south pole: the habitat, the comms dish and the solar array, the Sun low on the real LOLA horizon and Earth beside the dish](docs/screenshots/base.jpg)

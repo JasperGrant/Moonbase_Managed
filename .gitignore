@@ -4,3 +4,20 @@ certs/
 test/shots/
 .wrangler/
 __pycache__/
+
+# The Unity port: what Unity, the build and the editors make for themselves
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/Obj/
+unity/obj/
+unity/Builds/
+unity/UserSettings/
+unity/*.csproj
+unity/*.sln
+unity/*.slnx
+unity/.vs/
+unity/.idea/
+unity/Assets/Moonbase/Resources/Audio/theme.*
+*.keystore
+*.jks
