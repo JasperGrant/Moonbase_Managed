@@ -82,7 +82,7 @@ It takes two: the headset, and a browser for Mission Control.
 | `Scripts/View` | models, materials, pictures, the cuff, boards, lights, windows |
 | `Editor` | the model importer, and set-up and build (`Build.cs`) |
 | `Resources` | everything exported from the web client: models (`.moonglb`), picture sheets, `game.json`, terrain |
-| `Tools~/export` | the exporter. Run it again when the web client's look or numbers change: `node unity/Tools~/export/server.mjs`, then open `http://127.0.0.1:3939/page.html` |
+| `Tools~/export` | the exporter. Run it again when the web client's look or numbers change: `node unity/Tools~/export/server.mjs`, then open `http://127.0.0.1:3939/__export` |
 
 Unity's x is the web page's x negated; `Place.cs` is the only place that knows. The hall stands 600 m above the Moon, and the camera draws one or the other.
 
